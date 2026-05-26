@@ -1,0 +1,38 @@
+[camera]
+# Use "usb" for a UVC camera or "csi" for a board camera pipeline.
+source = "usb"
+device = 0
+width = 1280
+height = 720
+fps = 15
+# gst_pipeline = "v4l2src device=/dev/video0 ! video/x-raw,width=1280,height=720,framerate=15/1 ! videoconvert ! appsink"
+
+[model]
+path = "models/yolov5s_relu_rk3588.rknn"
+input_width = 640
+input_height = 640
+# COCO class id for "cat".
+cat_class_id = 15
+
+[detection]
+confidence_threshold = 0.45
+nms_iou_threshold = 0.45
+consecutive_frames = 3
+loop_sleep_seconds = 0.01
+save_debug_frames = false
+debug_frame_dir = "debug-frames"
+
+[gpio]
+enabled = true
+dry_run = true
+chip = "/dev/gpiochip3"
+line = 21
+active_high = true
+pulse_seconds = 0.5
+cooldown_seconds = 20.0
+
+[web]
+enabled = true
+host = "0.0.0.0"
+port = 8080
+mjpeg_fps = 5.0

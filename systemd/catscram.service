@@ -1,0 +1,16 @@
+[Unit]
+Description=CatScram RockPi cat detector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/catscram
+ExecStart=/opt/catscram/.venv/bin/catscram --config /etc/catscram/config.toml
+Restart=on-failure
+RestartSec=5
+User=catscram
+Group=catscram
+
+[Install]
+WantedBy=multi-user.target

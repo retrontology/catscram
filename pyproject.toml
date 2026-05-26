@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "catscram"
+version = "0.1.0"
+description = "RockPi 5C NPU cat detector with GPIO noisemaker and web monitor"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "numpy>=1.24",
+  "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+catscram = "catscram.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/catscram"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

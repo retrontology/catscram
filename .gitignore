@@ -1,0 +1,34 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+
+# Local configuration and secrets
+config.toml
+.env
+.env.*
+
+# Runtime output
+debug-frames/
+*.log
+
+# Local model artifacts
+models/
+*.rknn
+*.onnx
+*.pt
